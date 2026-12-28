@@ -72,11 +72,17 @@ resource "aws_cloudwatch_log_group" "scaler_lambda_logs" {
 
 resource "aws_cloudwatch_event_rule" "scaler_schedule" {
   count               = local.has_variable_size ? 1 : 0
-  name                = "${local.stack_name_full}-scaler-schedule"
+  name                = coalesce(var.scaler_event_rule_name, "${local.stack_name_full}-scaler-schedule")
   description         = "Triggers Buildkite agent scaler Lambda every ${var.scaler_event_schedule_period}"
   schedule_expression = "rate(${var.scaler_event_schedule_period})"
+  state               = var.scaler_event_rule_initially_enabled ? "ENABLED" : "DISABLED"
 
   tags = local.common_tags
+
+  lifecycle {
+    # Regional failover automation owns activation after initial provisioning.
+    ignore_changes = [state]
+  }
 }
 
 resource "aws_cloudwatch_event_target" "scaler_lambda" {
