@@ -187,6 +187,19 @@ variable "scaler_enable_elastic_ci_mode" {
   default     = false
 }
 
+variable "scaler_event_rule_name" {
+  description = "Name of the scaler schedule on the default event bus. Defaults to the generated stack name with a -scaler-schedule suffix."
+  type        = string
+  default     = null
+}
+
+variable "scaler_event_rule_initially_enabled" {
+  description = "Enable the scaler schedule at creation. External automation can switch the rule state after creation."
+  type        = bool
+  default     = true
+  nullable    = false
+}
+
 variable "scaler_event_schedule_period" {
   description = "How often the Event Schedule for buildkite-agent-scaler is triggered. Should be an expression with units. Example: '30 seconds', '1 minute', '5 minutes'. See https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html#eb-rate-expressions"
   type        = string

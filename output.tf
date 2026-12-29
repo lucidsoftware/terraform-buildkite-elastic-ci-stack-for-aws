@@ -44,6 +44,11 @@ output "instance_role_name" {
 }
 
 # Lambda Outputs
+output "scaler_event_rule_name" {
+  description = "Name of the scheduled EventBridge rule invoking the scaler, or null for fixed-size fleets."
+  value       = one(aws_cloudwatch_event_rule.scaler_schedule[*].name)
+}
+
 output "scaler_lambda_function_name" {
   description = "Name of the Buildkite agent scaler Lambda function"
   value       = local.has_variable_size ? aws_lambda_function.scaler[0].function_name : null
